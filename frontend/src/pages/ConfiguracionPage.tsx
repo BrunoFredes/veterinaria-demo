@@ -291,32 +291,10 @@ function ConfiguracionPage() {
           </div>
         </div>
 
-        <div className="settings-card backup-intro">
-          <div className="backup-intro-icon"><ShieldCheck size={22} /></div>
-          <div>
-            <h4>Protección de los datos</h4>
-            <p>
-              Podés crear una copia manual antes de cambios importantes.
-              Restaurar una copia reemplaza los datos actuales por los que contenía esa copia.
-            </p>
-          </div>
-          <button
-            type="button"
-            className="button button-secondary"
-            onClick={() => void cargarBackups()}
-            disabled={actualizando || accion !== null}
-          >
-            {actualizando ? <LoaderCircle size={16} className="backup-spinner" /> : <RefreshCw size={16} />}
-            Actualizar
-          </button>
-        </div>
+        
 
-        {errorBackup && (
-          <div className="backup-feedback backup-feedback-error" role="alert">
-            <AlertTriangle size={18} />
-            <span>{errorBackup}</span>
-          </div>
-        )}
+        
+        
 
         <div className="backup-grid">
           {renderBackupCard("automatic", "Copia automática", "Respaldo generado por el sistema según su programación.")}
