@@ -20,8 +20,15 @@ export function aplicarEscalaVisual(escala: EscalaVisual): void {
   localStorage.setItem(CLAVE_ESCALA, escala);
 }
 
+
 export function obtenerTemaVisual(): TemaVisual {
-  return localStorage.getItem(CLAVE_TEMA) === "oscuro" ? "oscuro" : "claro";
+  const guardado = localStorage.getItem(CLAVE_TEMA);
+
+  if (guardado === "claro" || guardado === "oscuro") {
+    return guardado;
+  }
+
+  return "oscuro";
 }
 
 
